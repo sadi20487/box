@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photobox Builder & Cek Kompatibilitas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .equipment-card { transition: all 0.2s ease-in-out; }
+        .equipment-card.selected { box-shadow: 0 0 0 2px #3b82f6; background-color: #1e3a8a; }
+        .equipment-card.disabled { opacity: 0.4; cursor: not-allowed; filter: grayscale(100%); }
+        .nav-link.active { background-color: #3b82f6; color: white; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200 antialiased">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        <!-- Sidebar Navigation -->
+        <aside id="sidebar" class="w-full md:w-64 bg-slate-800 p-4 md:p-6 space-y-2"></aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 md:p-8">
+            <header class="text-center mb-8">
+                <h1 id="main-header" class="text-3xl font-bold text-white">Pilih Kategori</h1>
+            </header>
+            
+            <div id="equipment-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                <!-- Equipment cards will be dynamically populated here -->
+            </div>
+            
+            <div id="conclusion-content" class="hidden">
+                <!-- Conclusion content will be dynamically populated here -->
+            </div>
+
+            <!-- Analysis Section -->
+            <section id="analysis-section" class="mt-8">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-white">Analisa Kompatibilitas</h2>
+                    <button id="reset-button" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded-lg transition duration-200 text-sm">Reset Pilihan</button>
+                </div>
+                <div id="analysis-report" class="bg-slate-800 border-l-4 border-slate-500 text-slate-300 p-4 rounded-r-lg">
+                    <p>Silakan pilih komponen untuk memulai analisa.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="logic.js"></script>
+</body>
+</html>
